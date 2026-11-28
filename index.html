@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Function Sheet</title>
+<style>
+:root{--bg:#f3f1ec;--paper:#fff;--ink:#1a1a1a;--red:#c0201c;--line:#222;--mut:#666;--btn:#1a1a1a;--btnt:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--paper:#222226;--ink:#eee;--red:#ff7b72;--line:#888;--mut:#aaa;--btn:#eee;--btnt:#111}}
+:root[data-theme="dark"]{--bg:#17171a;--paper:#222226;--ink:#eee;--red:#ff7b72;--line:#888;--mut:#aaa;--btn:#eee;--btnt:#111}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 Georgia,"Times New Roman",serif}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px}
+button,.fbtn{background:var(--btn);color:var(--btnt);border:0;border-radius:4px;padding:9px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.sheet{max-width:900px;margin:0 auto 24px;background:var(--paper);border:1px solid var(--line);padding:12px}
+h1{text-align:center;font:700 34px system-ui,sans-serif;letter-spacing:1px;margin:4px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.grid>div:first-child{border-right:1px solid var(--line)}
+.row label{padding:6px;font-weight:700;font-size:12px;border-right:1px solid var(--line);display:flex;align-items:center}
+input,textarea{width:100%;border:0;background:transparent;color:var(--red);font:700 13px Georgia,serif;padding:6px;outline-offset:-2px;min-width:0}
+textarea{resize:vertical;color:var(--ink);font-weight:400}
+.ev{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-top:0;margin-bottom:10px}
+.ev div{padding:4px;display:flex;flex-direction:column}
+.ev label{font-size:11px;font-weight:700}
+.main{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.left{border-right:1px solid var(--line);padding:6px}
+.left h4,.right h4{margin:8px 0 0;font-size:12px}
+.right{padding:8px;display:flex;flex-direction:column;gap:8px}
+.menu{border:1px dashed var(--line);min-height:220px;padding:8px;text-align:center;position:relative}
+.menu img{max-width:100%;display:block;margin:0 auto}
+.menu .h{color:var(--red);font-weight:700;margin-top:10px}
+.menu .t{font-weight:700}
+.hint{color:var(--mut);font:12px system-ui,sans-serif}
+.bill{border:1px solid var(--line);padding:6px;font-weight:700;font-size:13px}
+.bill .l{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bill input{width:140px;border:1px solid var(--line);color:var(--red)}.bill input.s{width:80px}.bill .l{margin:4px 0}.bill hr{border:0;border-top:1px solid var(--line);margin:8px 0}.drop{display:block;border:2px dashed var(--line);border-radius:6px;padding:18px 10px;text-align:center;cursor:pointer;font:600 13px system-ui,sans-serif}.drop.over{background:var(--bg)}.menuta{text-align:center;font-weight:700;border:1px dashed var(--line);min-height:280px;margin-top:4px}.adm{border:1px solid var(--line);border-top:0}.ah{background:var(--btn);color:var(--btnt);text-align:center;font:700 13px system-ui,sans-serif;padding:6px}.adm{overflow-x:auto}.ar{min-width:680px;display:grid;grid-template-columns:1fr 1fr 1.3fr 1fr 1.2fr;border-top:1px solid var(--line)}.ar input{border-right:1px solid var(--line);color:var(--ink);font-weight:400}.ar input.sg{height:36px}.ar.hd span{padding:5px 6px;font:700 12px system-ui,sans-serif;border-right:1px solid var(--line)}.st{padding:6px;font:600 12px system-ui,sans-serif;display:flex;flex-direction:column;gap:3px;justify-content:center}.st a{color:var(--red)}.ok{color:#1a7f37}.wt{color:var(--mut)}.ban{max-width:900px;margin:0 auto 10px;border:2px solid var(--red);background:var(--paper);padding:10px;font:600 13px system-ui,sans-serif}.ban .b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}.ban input{border:1px solid var(--line);flex:1;min-width:160px;color:var(--ink);font-weight:400}.ro .sheet input,.ro .sheet textarea{pointer-events:none}
+.sign{border:1px solid var(--line);border-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));font-size:12px;font-weight:700}
+.sign div{padding:6px;border-right:1px solid var(--line)}
+.sign input{border-bottom:1px solid var(--line);font-size:12px}
+.prep{font-size:12px;font-weight:700;margin-top:8px;display:flex;gap:6px;align-items:center}
+.prep input{width:260px}
+@media (max-width:640px){.grid,.main{grid-template-columns:1fr}.grid>div:first-child,.left{border-right:0}.ev{grid-template-columns:1fr 1fr}}
+@media print{.bar,.nop{display:none!important}body,.sheet{background:#fff;color:#000}.sheet{border:0;max-width:none}:root{--paper:#fff;--ink:#000;--red:#c0201c;--line:#222}input,textarea{color:var(--red)}.menu{border:0}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="save">Hifadhi</button>
+  <button id="print">Chapisha / PDF</button>
+  <button id="send">Tuma kwa Administration</button>
+  <button class="alt" id="clear">Fomu mpya</button>
+</div>
+<div id="ack" class="ban nop" hidden></div>
+<div class="sheet">
+<h1>FUNCTION SHEET</h1>
+<div class="grid">
+ <div>
+  <div class="row"><label>ORGANISATION:</label><input data-k="org"></div>
+  <div class="row"><label>BOOKING CONTACT:</label><input data-k="contact"></div>
+  <div class="row"><label>NO OF PAX:</label><input data-k="pax" type="number" min="0" id="pax"></div>
+  <div class="row"><label>NO. OF DAY:</label><input data-k="days" value="ONE DAY"></div>
+  <div class="row"><label>CONTACT NO:</label><input data-k="cno"></div>
+  <div class="row"><label>FAX NO:</label><input data-k="fax" value="-"></div>
+  <div class="row"><label>BOOKING DATE:</label><input data-k="bdate" type="date"></div>
+  <div class="row"><label>E-MAIL:</label><input data-k="email1"></div>
+ </div>
+ <div>
+  <div class="row"><label>TYPE OF FUNCTION:</label><input data-k="type" value="WEDDING CEREMONY"></div>
+  <div class="row"><label>BOOKED BY:</label><input data-k="by"></div>
+  <div class="row"><label>TIME START:</label><input data-k="ts" type="time" id="ts"></div>
+  <div class="row"><label>TIME END:</label><input data-k="te" type="time" id="te"></div>
+  <div class="row"><label>REPRESENTED BY:</label><input data-k="rep" value="RESERVATION OFFICE"></div>
+  <div class="row"><label>PRICE PER PERSON (TZS):</label><input data-k="price" type="number" min="0" id="price"></div>
+  <div class="row"><label>E-MAIL:</label><input data-k="email2" value="reservations@tiffanydiamondhotels.com"></div>
+  <div class="row"><label>FUNCTION DATE:</label><input data-k="fdate" type="date"></div>
+ </div>
+</div>
+<div class="ev">
+  <div><label>TIME</label><input id="tm" readonly></div>
+  <div><label>EVENT</label><input id="evn" readonly></div>
+  <div><label>VENUE</label><input data-k="venue" value="SHABA HALL"></div>
+  <div><label>SET UP STYLE</label><input data-k="style" value="BANQUET SET UP"></div>
+</div>
+<div class="main">
+ <div class="left">
+  <h4>FOOD &amp; BEVERAGE DEPT: PLEASE ARRANGE:</h4><textarea data-k="fb" rows="2">ROUND TABLE SET UP</textarea>
+  <h4>KITCHEN: PLEASE ARRANGE:</h4><textarea data-k="kit" rows="1">MENU AS PER ATTACHED</textarea>
+  <h4>BANQUET OPERATIONS: PLEASE ARRANGE:</h4><textarea data-k="bq" rows="3">DRINKS
+FOOD
+SPECIAL ARRANGEMENTS</textarea>
+  <h4>IT DEPARTMENT: PLEASE ARRANGE</h4><textarea data-k="it" rows="3">Wi-Fi
+MUSIC
+PA SYSTEM</textarea>
+  <h4>SECURITY: PLEASE ARRANGE</h4><textarea data-k="sec" rows="1">VIP PARKING</textarea>
+  <h4>FRONT OFFICE: PLEASE ARRANGE:</h4><textarea data-k="fo" rows="1">SIGNAGE</textarea>
+  <h4>MAINTENANCE:</h4><textarea data-k="mt" rows="1">AC | POWER | LIGHT</textarea>
+  <h4>HOUSEKEEPING:</h4><textarea data-k="hk" rows="2">GENERAL CLEANING
+SEAT COVER</textarea>
+ </div>
+ <div class="right">
+  <h4 style="text-align:center;margin:0;color:var(--red);font-size:15px">MENU</h4>
+  <textarea data-k="menutxt" id="mtxt" class="menuta" rows="14" placeholder="Andika menu hapa"></textarea>
+  <div class="bill">
+    <div class="l">FOOD: <input id="bpax" class="s" type="number" min="0" aria-label="PAX"> PAX @ <input id="bprice" class="s" type="number" min="0" aria-label="Bei"> TZS = <span id="bt">0</span> TZS</div>
+    <div class="l">VENUE (TZS): <input data-k="venueamt" type="number" min="0" id="vn"></div>
+    <div class="l">DRINKS (TZS): <input data-k="drk" type="number" min="0" id="dk"> <span class="hint">as per consumption</span></div>
+    <div class="l">TOTAL: <span id="tot">0</span> TZS</div>
+    <hr>
+    <div class="l">CHEQUE: <input data-k="chq" placeholder="namba / maelezo"></div>
+    <div class="l">CASH (TZS): <input data-k="cash" type="number" min="0"></div>
+    <div class="l">ADV PAID: DATE <input data-k="advd" type="date"> REC. NO. <input class="s" data-k="rec"> USD <input class="s" data-k="usd" type="number" min="0"> TSHS <input data-k="adv" type="number" min="0" id="adv"></div>
+    <div style="margin-top:6px">TOTAL BALANCE: <span id="bal" style="color:var(--red)">0</span> TZS <span class="hint" id="balnote"></span></div>
+  </div>
+ </div>
+</div>
+<div class="adm"><div class="ah">ADMINISTRATION</div><div class="ar hd"><span>JINA</span><span>CHEO</span><span>EMAIL</span><span>SAINI</span><span>HALI</span></div><div id="sign"></div></div>
+<div class="prep">PREPARED BY: <input data-k="prep"> (RESERVATION OFFICE)</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@16.0.2/dist/iife/sdk.js"></script>
+<script src="config.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+var fields=[].slice.call(document.querySelectorAll('[data-k]'));
+var menu={type:'',data:''};
+var fmt=function(n){return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var depts=[['FBM','FRANCIS'],['FOM','CONSOLATA'],['FC','UDAYA'],['KITCHEN','PEZIL'],['EHK','CHRISTINA'],['SECURITY','MSANGI'],['CASHIER','FINA'],['SYSTEM ADMN','JOSEPH'],['',''],['','']];
+$('sign').innerHTML=depts.map(function(d,i){return '<div class="ar"><input data-k="an'+i+'" value="'+d[1]+'" aria-label="Jina"><input data-k="at'+i+'" value="'+d[0]+'" aria-label="Cheo"><input data-k="am'+i+'" type="email" aria-label="Email" placeholder="email"><input class="sg" data-k="as'+i+'" aria-label="Saini"><div class="st" id="st'+i+'"></div></div>'}).join('');
+fields=[].slice.call(document.querySelectorAll('[data-k]'));
+function fd(v){if(!v)return '';var d=new Date(v+'T00:00:00');var s=['TH','ST','ND','RD'];var n=d.getDate();var suf=(n>3&&n<21)||n%10>3?'TH':s[n%10];return n+suf+' '+d.toLocaleString('en-US',{month:'long'}).toUpperCase()+' '+d.getFullYear()}
+function calc(){
+  var pax=+$('pax').value||0,pr=+$('price').value||0,adv=+$('adv').value||0,tot=pax*pr;
+  if(document.activeElement!==$('bpax'))$('bpax').value=pax||'';if(document.activeElement!==$('bprice'))$('bprice').value=pr||'';$('bt').textContent=fmt(tot);
+  var gt=tot+(+$('vn').value||0)+(+$('dk').value||0);$('tot').textContent=fmt(gt);
+  var b=gt-adv;$('bal').textContent=fmt(b);
+  $('balnote').textContent=b<0?'(malipo ya ziada / credit)':'';
+  var t1=$('ts').value,t2=$('te').value;
+  $('tm').value=t1&&t2?t1.replace(':','')+'HRS - '+t2.replace(':','')+'HRS':'';
+  $('evn').value=document.querySelector('[data-k=type]').value;
+}
+function renderMenu(){
+  var m=$('menu');
+  if(menu.type==='img'){m.innerHTML='<img alt="Menu" src="'+menu.data+'">';return}
+  if(menu.type==='txt'&&menu.data.trim()){
+    m.innerHTML='';
+    menu.data.split('\n').forEach(function(l){
+      l=l.trim();if(!l)return;
+      var d=document.createElement('div');
+      d.className=(/[A-Z]/.test(l)&&l===l.toUpperCase())?'h':'t';
+      d.textContent=l;m.appendChild(d);
+    });return;
+  }
+  m.innerHTML='<span class="hint nop">Menu itaonekana hapa kama ilivyopakiwa.</span>';
+}
+if($('mf'))$('mf').onchange=function(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  if(f.type.indexOf('image')===0){r.onload=function(){menu={type:'img',data:r.result};renderMenu()};r.readAsDataURL(f)}
+  else{r.onload=function(){menu={type:'txt',data:r.result};$('mtxt').value=r.result;renderMenu()};r.readAsText(f)}
+};
+$('bpax').oninput=function(){$('pax').value=this.value};
+$('bprice').oninput=function(){$('price').value=this.value};
+function snap(){var o={menu:menu};fields.forEach(function(f){o[f.dataset.k]=f.value});return o}
+function save(){try{localStorage.setItem('fs1',JSON.stringify(snap()));return true}catch(e){return false}}
+function load(){
+  try{var o=JSON.parse(localStorage.getItem('fs1')||'null');if(!o)return;
+    fields.forEach(function(f){if(o[f.dataset.k]!==undefined)f.value=o[f.dataset.k]});
+    if(o.menu){menu=o.menu;if(menu.type==='txt')$('mtxt').value=menu.data}
+  }catch(e){}
+}
+load();calc();
+document.addEventListener('input',calc);
+$('save').onclick=function(){var b=this;b.textContent=save()?'Imehifadhiwa':'Haikuhifadhika';setTimeout(function(){b.textContent='Hifadhi'},1500)};
+$('print').onclick=function(){window.print()};
+$('clear').onclick=function(){try{localStorage.removeItem('fs1');localStorage.removeItem('fs1id')}catch(e){}location.reload()};
+var CFG=window.APP_CONFIG||{},SDK=window.Appwrite,client=null,databases=null,account=null,me=null;
+var sheetId='',recip=null,lastMap={},subbed=false;
+try{sheetId=localStorage.getItem('fs1id')||''}catch(e){}
+var LINK=location.origin+location.pathname;
+function fv(k){var f=document.querySelector('[data-k='+k+']');return f?f.value.trim():''}
+function when(a){return new Date(a.$updatedAt).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'})}
+function mail(i,em){
+  var sub='Function Sheet: '+fv('org')+' - '+fd(fv('fdate'));
+  var body='Habari '+fv('an'+i)+',\n\nTafadhali fungua function sheet hapa, kisha bonyeza "Nimeiona" au "Nimekubali":\n'+LINK+'#s-'+sheetId+'-'+i+'\n\nAsante.';
+  return 'mailto:'+encodeURIComponent(em)+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+}
+function setSt(i,a){
+  var c=$('st'+i);if(!c)return;c.textContent='';
+  var s=document.createElement('span');
+  if(a){s.className='ok';s.textContent=(a.status==='ok'?'Amekubali ':'Ameiona ')+when(a)+(a.note?' - '+a.note:'')}
+  else{s.className='wt';s.textContent=sheetId?'Hajajibu':'Haijatumwa'}
+  c.appendChild(s);
+  if(sheetId&&!recip&&!a){var em=fv('am'+i);if(em){var l=document.createElement('a');l.className='nop';l.textContent='Tuma barua';l.href=mail(i,em);c.appendChild(l)}}
+}
+function paint(m){lastMap=m||{};for(var i=0;i<depts.length;i++)setSt(i,lastMap[sheetId+'_'+i])}
+async function listen(){
+  if(!sheetId||subbed)return;subbed=true;
+  try{var r=await databases.listDocuments(CFG.databaseId,'acks',[SDK.Query.limit(100)]);var m={};r.documents.forEach(function(d){m[d.$id]=d});paint(m)}catch(e){}
+  try{client.subscribe('databases.'+CFG.databaseId+'.collections.acks.documents',function(ev){var d=ev.payload;if(!d||!d.$id)return;lastMap[d.$id]=d;paint(lastMap)})}catch(e){}
+}
+function loginUi(msg){
+  var ban=$('ack');ban.hidden=false;ban.textContent='';
+  var t=document.createElement('div');t.textContent=msg||'Ingia ili utume fomu (mmiliki tu).';ban.appendChild(t);
+  var row=document.createElement('div');row.className='b';
+  var em=document.createElement('input');em.type='email';em.placeholder='Email';
+  var pw=document.createElement('input');pw.type='password';pw.placeholder='Nenosiri';
+  var bt=document.createElement('button');bt.textContent='Ingia';
+  bt.onclick=async function(){
+    try{await account.createEmailPasswordSession(em.value.trim(),pw.value);me=await account.get();ban.hidden=true;listen()}
+    catch(e){loginUi('Imeshindikana kuingia: '+(e.message||e))}
+  };
+  row.appendChild(em);row.appendChild(pw);row.appendChild(bt);ban.appendChild(row);
+}
+$('send').onclick=async function(){
+  var b=this;
+  if(!databases){alert('Weka mipangilio ya Appwrite kwenye config.js kwanza.');return}
+  if(!me){loginUi();return}
+  if(!sheetId){sheetId=Date.now().toString(36);try{localStorage.setItem('fs1id',sheetId)}catch(e){}}
+  var o=snap();delete o.menu;
+  var data={data:JSON.stringify(o)};
+  var P=SDK.Permission,R=SDK.Role;
+  var perms=[P.read(R.any()),P.update(R.user(me.$id)),P.delete(R.user(me.$id))];
+  try{
+    try{await databases.updateDocument(CFG.databaseId,'sheets',sheetId,data)}
+    catch(e){await databases.createDocument(CFG.databaseId,'sheets',sheetId,data,perms)}
+    save();listen();paint(lastMap);b.textContent='Sasisha fomu iliyotumwa';
+  }catch(e){alert('Haikuhifadhiwa: '+(e.message||e))}
+};
+async function recvMode(id,n){
+  recip={id:id,n:n};document.body.classList.add('ro');
+  $('save').hidden=$('clear').hidden=$('send').hidden=true;
+  var ban=$('ack');ban.hidden=false;ban.textContent='Inapakia...';
+  try{
+    var d=await databases.getDocument(CFG.databaseId,'sheets',id);
+    var o=JSON.parse(d.data);
+    fields.forEach(function(f){if(o[f.dataset.k]!==undefined)f.value=o[f.dataset.k];f.readOnly=true});
+    calc();
+    var cur=null;
+    try{cur=await databases.getDocument(CFG.databaseId,'acks',id+'_'+n)}catch(e){}
+    ban.textContent='';
+    var t=document.createElement('div');t.textContent='Umetumiwa fomu hii: '+(o['an'+n]||'')+' ('+(o['at'+n]||'')+')';ban.appendChild(t);
+    var st=document.createElement('div');st.className='ok';ban.appendChild(st);
+    var showSt=function(a){st.textContent=a?(a.status==='ok'?'Umekubali ':'Umeiona ')+when(a):''};showSt(cur);
+    var row=document.createElement('div');row.className='b';
+    var cm=document.createElement('input');cm.placeholder='Maoni (si lazima)';row.appendChild(cm);
+    [['Nimeiona','seen'],['Nimekubali','ok']].forEach(function(x){
+      var bt=document.createElement('button');bt.textContent=x[0];
+      bt.onclick=async function(){
+        var a={sid:id,n:n,status:x[1],note:cm.value.trim().slice(0,500)},doc;
+        try{
+          try{doc=await databases.createDocument(CFG.databaseId,'acks',id+'_'+n,a)}
+          catch(e){doc=await databases.updateDocument(CFG.databaseId,'acks',id+'_'+n,a)}
+          showSt(doc);
+        }catch(e){alert('Haikutumwa: '+(e.message||e))}
+      };row.appendChild(bt)});
+    ban.appendChild(row);
+  }catch(e){ban.textContent='Fomu haipatikani au imeshindikana kupakia.'}
+}
+(async function(){
+  paint({});
+  if(!SDK||!CFG.projectId||CFG.projectId==='YOUR_PROJECT_ID')return;
+  client=new SDK.Client().setEndpoint(CFG.endpoint).setProject(CFG.projectId);
+  databases=new SDK.Databases(client);account=new SDK.Account(client);
+  var h=/^#s-([a-z0-9]+)-(\d+)$/.exec(location.hash);
+  if(h)return recvMode(h[1],+h[2]);
+  try{me=await account.get();listen()}catch(e){}
+})();
+</script>
+</body>
+</html>
