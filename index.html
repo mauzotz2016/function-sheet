@@ -66,7 +66,7 @@ textarea{resize:vertical;color:var(--ink);font-weight:400}
     <button class="pill soon" id="pRec" type="button"><i></i><span>Received</span></button>
     <button class="pill" id="pSeen" type="button"><i></i><span>Seen</span></button>
   </div>
-  <div class="to"><label for="toem">TUMA KWA (EMAIL)</label><input id="toem" data-k="toemail" type="email" value="admin@tiffanydiamondhotels.com"><a id="mailbtn" class="fbtn" hidden>Fungua barua</a></div>
+  <div class="to"><label for="toem">TUMA KWA (EMAIL)</label><input id="toem" data-k="toemail" type="email" value="admin@tiffanydiamondhotels.com"><a id="mailbtn" class="fbtn" hidden>Fungua barua</a><span id="msg" class="ok"></span></div>
   <div id="pop" class="pop" hidden></div>
 </div>
 <div class="sheet">
@@ -198,7 +198,7 @@ try{sheetId=localStorage.getItem('fs1id')||''}catch(e){}
 var LINK=location.origin+location.pathname;
 function fv(k){var f=document.querySelector('[data-k='+k+']');return f?f.value.trim():''}
 function when(a){return new Date(a.$createdAt||a.$updatedAt).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'})}
-var storage=null,pdfId='';
+var storage=null,fns=null,pdfId='';
 try{pdfId=localStorage.getItem('fs1pdf')||''}catch(e){}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function nl(s){return esc(s).replace(/\n/g,'<br>')}
@@ -209,22 +209,23 @@ function mail(){
   var body='Habari,\n\nFunction sheet ya '+fv('org')+' ('+fd(fv('fdate'))+').\n\n'+(pdfId&&CFG.bucketId?'PDF:\n'+pdfUrl(pdfId)+'\n\n':'PDF imeambatishwa.\n\n')+'Tafadhali fungua kiungo hiki ili uione kwenye portal na uthibitishe kwa "Nimeiona" au "Nimekubali":\n'+LINK+'#s-'+sheetId+'-0\n\nAsante.';
   return 'mailto:'+encodeURIComponent(fv('toemail'))+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
 }
-function setMailBtn(){var a=$('mailbtn');if(!a)return;if(sheetId&&!recip){a.href=mail();a.hidden=false}}
+function setMailBtn(){var a=$('mailbtn');if(!a)return;if(sheetId&&!recip&&!CFG.functionId){a.href=mail();a.hidden=false}}
 function setPill(id,on,label){var el=$(id);el.classList.toggle('on',on);el.querySelector('span').textContent=label}
 function docsOf(){return Object.keys(lastMap).map(function(k){return lastMap[k]}).filter(function(d){return d.sid===sheetId})}
 function renderPills(){
-  var ds=docsOf(),op=ds.filter(function(d){return d.status==='open'})[0],sn=ds.filter(function(d){return d.status!=='open'});
+  var ds=docsOf(),op=ds.filter(function(d){return d.status==='open'})[0],st=ds.filter(function(d){return d.status==='sent'})[0],sn=ds.filter(function(d){return d.status!=='open'&&d.status!=='sent'});
   setPill('pRev',!!op,'Review');
+  setPill('pRec',!!st,'Received');
   setPill('pSeen',sn.length>0,'Seen'+(sn.length?' ('+sn.length+')':''));
 }
 function paint(m){lastMap=m||{};renderPills();setMailBtn()}
 function showPop(t){var p=$('pop');if(p.dataset.t===t&&!p.hidden){p.hidden=true;return}p.dataset.t=t;p.hidden=false;p.textContent='';
   var ds=docsOf();
   if(t==='rev'){var op=ds.filter(function(d){return d.status==='open'})[0];p.textContent=op?'Imefunguliwa kwa mara ya kwanza: '+when(op):'Bado hakuna aliyefungua kiungo.'}
-  else if(t==='seen'){var sn=ds.filter(function(d){return d.status!=='open'});
+  else if(t==='seen'){var sn=ds.filter(function(d){return d.status!=='open'&&d.status!=='sent'});
     if(!sn.length)p.textContent='Bado hakuna aliyethibitisha.';
     sn.forEach(function(d){var r=document.createElement('div');r.textContent=(d.status==='ok'?'Amekubali':'Ameiona')+' - '+when(d)+(d.note?' - '+d.note:'');p.appendChild(r)})}
-  else p.textContent='Received: itaonekana baada ya barua kutumwa kupitia huduma ya email iliyounganishwa na Appwrite (Awamu B). Kwa sasa haipatikani.';
+  else{var sd=ds.filter(function(d){return d.status==='sent'})[0];p.textContent=sd?'Barua ilikubaliwa na seva ya email: '+when(sd)+(sd.note?' - kwa '+sd.note:''):(CFG.functionId?'Bado barua haijatumwa. Bonyeza Submit.':'Received itaonekana baada ya Submit kutuma barua moja kwa moja (inahitaji Function ya email kwenye Appwrite).')}
 }
 $('pRev').onclick=function(){showPop('rev')};$('pSeen').onclick=function(){showPop('seen')};$('pRec').onclick=function(){showPop('rec')};
 async function listen(){
@@ -286,6 +287,19 @@ function printDoc(){$('doc').innerHTML=buildDoc();setTimeout(function(){window.p
 window.addEventListener('beforeprint',function(){$('doc').innerHTML=buildDoc()});
 $('print').onclick=printDoc;
 $('pdf').onclick=async function(){var b=this,t=b.textContent;b.textContent='Inatengeneza...';try{dl(await makePdf())}catch(e){alert('PDF imeshindikana: '+(e.message||e))}b.textContent=t};
+function setMsg(t){var m=$('msg');if(m)m.textContent=t}
+function mailText(){return 'Habari,\n\nFunction sheet ya '+fv('org')+' ('+fd(fv('fdate'))+') imeambatishwa kama PDF.\n\n'+(pdfId&&CFG.bucketId?'PDF mtandaoni:\n'+pdfUrl(pdfId)+'\n\n':'')+'Tafadhali fungua kiungo hiki ili uione kwenye portal na uthibitishe kwa "Nimeiona" au "Nimekubali":\n'+LINK+'#s-'+sheetId+'-0\n\nAsante.'}
+function toB64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(blob)})}
+async function sendViaFn(blob){
+  var payload={to:fv('toemail'),subject:'Function Sheet: '+fv('org')+' - '+fd(fv('fdate')),text:mailText(),filename:fname(),pdf:await toB64(blob)};
+  var ex=await fns.createExecution(CFG.functionId,JSON.stringify(payload),false,'/',(SDK.ExecutionMethod?SDK.ExecutionMethod.POST:'POST'),{'content-type':'application/json'});
+  var rb={};try{rb=JSON.parse(ex.responseBody||'{}')}catch(e){}
+  if(ex.responseStatusCode!==200||!rb.ok)throw new Error(rb.error||('status '+ex.responseStatusCode));
+  var a={sid:sheetId,n:0,status:'sent',note:fv('toemail').slice(0,500)},d=null;
+  try{d=await databases.createDocument(CFG.databaseId,'acks',sheetId+'_sent',a)}catch(e){try{d=await databases.updateDocument(CFG.databaseId,'acks',sheetId+'_sent',a)}catch(e2){}}
+  if(d){lastMap[d.$id]=d;paint(lastMap)}
+  return true;
+}
 $('send').onclick=async function(){
   var b=this;
   if(!databases){alert('Weka mipangilio ya Appwrite kwenye config.js kwanza.');return}
@@ -310,9 +324,16 @@ $('send').onclick=async function(){
     try{await databases.updateDocument(CFG.databaseId,'sheets',sheetId,data)}
     catch(e){await databases.createDocument(CFG.databaseId,'sheets',sheetId,data,perms)}
     save();listen();paint(lastMap);setMailBtn();
-    if(blob)dl(blob);
-    if(!(pdfId&&CFG.bucketId))alert('PDF imepakuliwa. Iambatishe kwenye barua kabla ya kutuma.');
-    try{window.location.href=mail()}catch(e){}
+    var sent=false;
+    if(CFG.functionId&&fns&&blob){
+      try{sent=await sendViaFn(blob)}catch(e){alert('Barua haikutumwa: '+(e.message||e))}
+    }
+    if(sent){setMsg('Imetumwa kwa '+fv('toemail'))}
+    else{
+      if(blob)dl(blob);
+      if(!CFG.functionId){alert('Kutuma moja kwa moja bado hakujawekwa. PDF imepakuliwa; iambatishe kwenye barua.');try{window.location.href=mail()}catch(e){}}
+      else{var mb=$('mailbtn');mb.href=mail();mb.hidden=false;alert('Fomu imehifadhiwa lakini barua haikutumwa. PDF imepakuliwa. Unaweza kubonyeza "Fungua barua" au ujaribu tena.')}
+    }
   }catch(e){alert('Haikuhifadhiwa: '+(e.message||e))}
   b.disabled=false;b.textContent='Submit';
 };
@@ -348,7 +369,7 @@ async function recvMode(id,n){
   paint({});
   if(!SDK||!CFG.projectId||CFG.projectId==='YOUR_PROJECT_ID')return;
   client=new SDK.Client().setEndpoint(CFG.endpoint).setProject(CFG.projectId);
-  databases=new SDK.Databases(client);account=new SDK.Account(client);storage=new SDK.Storage(client);
+  databases=new SDK.Databases(client);account=new SDK.Account(client);storage=new SDK.Storage(client);fns=new SDK.Functions(client);if(CFG.functionId)$('pRec').classList.remove('soon');
   var h=/^#s-([a-z0-9]+)-(\d+)$/.exec(location.hash);
   if(h)return recvMode(h[1],+h[2]);
   try{me=await account.get();listen()}catch(e){}
