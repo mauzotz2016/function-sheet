@@ -66,4 +66,3 @@ export default async ({ req, res, log, error }) => {
     return res.json({ ok: false, error: 'Send failed: ' + (e.message || e) }, 502);
   }
 };
-
