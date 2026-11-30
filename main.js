@@ -48,6 +48,7 @@ export default async ({ req, res, log, error }) => {
     subject: String(b.subject || 'Function Sheet').slice(0, 200),
     text: String(b.text || ''),
   };
+  if (b.html) mail.html = String(b.html);
   if (b.pdf) {
     mail.attachments = [{
       filename: String(b.filename || 'function-sheet.pdf').replace(/[^\w.\- ]+/g, '_'),
