@@ -38,7 +38,7 @@ textarea{resize:vertical;color:var(--ink);font-weight:400}
 .hint{color:var(--mut);font:12px system-ui,sans-serif}
 .bill{border:1px solid var(--line);padding:6px;font-weight:700;font-size:13px}
 .bill .l{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.bill input{width:140px;border:1px solid var(--line);color:var(--red)}.bill input.s{width:80px}.bill .l{margin:4px 0}.bill hr{border:0;border-top:1px solid var(--line);margin:8px 0}.drop{display:block;border:2px dashed var(--line);border-radius:6px;padding:18px 10px;text-align:center;cursor:pointer;font:600 13px system-ui,sans-serif}.drop.over{background:var(--bg)}.menuta{text-align:center;font-weight:700;border:1px dashed var(--line);min-height:280px;margin-top:4px}.adm{border:1px solid var(--line);border-top:0}.ah{background:var(--btn);color:var(--btnt);text-align:center;font:700 13px system-ui,sans-serif;padding:6px}.adm{overflow-x:auto}.ar{min-width:680px;display:grid;grid-template-columns:1fr 1fr 1.3fr 1fr 1.2fr;border-top:1px solid var(--line)}.ar input{border-right:1px solid var(--line);color:var(--ink);font-weight:400}.ar input.sg{height:36px}.ar.hd span{padding:5px 6px;font:700 12px system-ui,sans-serif;border-right:1px solid var(--line)}.st{padding:6px;font:600 12px system-ui,sans-serif;display:flex;flex-direction:column;gap:3px;justify-content:center}.st a{color:var(--red)}.ok{color:#1a7f37}.wt{color:var(--mut)}.ban{max-width:900px;margin:0 auto 10px;border:2px solid var(--red);background:var(--paper);padding:10px;font:600 13px system-ui,sans-serif}.ban .b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}.ban input{border:1px solid var(--line);flex:1;min-width:160px;color:var(--ink);font-weight:400}.ro .sheet input,.ro .sheet textarea{pointer-events:none}
+.bill input{width:140px;border:1px solid var(--line);color:var(--red)}.bill input.s{width:80px}.bill .l{margin:4px 0}.bill hr{border:0;border-top:1px solid var(--line);margin:8px 0}.drop{display:block;border:2px dashed var(--line);border-radius:6px;padding:18px 10px;text-align:center;cursor:pointer;font:600 13px system-ui,sans-serif}.drop.over{background:var(--bg)}.menuta{text-align:center;font-weight:700;border:1px dashed var(--line);min-height:280px;margin-top:4px}.adm{border:1px solid var(--line);border-top:0}.ah{background:var(--btn);color:var(--btnt);text-align:center;font:700 13px system-ui,sans-serif;padding:6px}.adm{overflow-x:auto}.ar{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line)}.ar input{border-right:1px solid var(--line);color:var(--ink);font-weight:400}.ar input.sg{height:36px}.ar.hd span{padding:5px 6px;font:700 12px system-ui,sans-serif;border-right:1px solid var(--line)}.st{padding:6px;font:600 12px system-ui,sans-serif;display:flex;flex-direction:column;gap:3px;justify-content:center}.st a{color:var(--red)}.ok{color:#1a7f37}.wt{color:var(--mut)}.ban{max-width:900px;margin:0 auto 10px;border:2px solid var(--red);background:var(--paper);padding:10px;font:600 13px system-ui,sans-serif}.ban .b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}.ban input{border:1px solid var(--line);flex:1;min-width:160px;color:var(--ink);font-weight:400}.ro .sheet input,.ro .sheet textarea{pointer-events:none}
 .sign{border:1px solid var(--line);border-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));font-size:12px;font-weight:700}
 .sign div{padding:6px;border-right:1px solid var(--line)}
 .sign input{border-bottom:1px solid var(--line);font-size:12px}
@@ -46,16 +46,28 @@ textarea{resize:vertical;color:var(--ink);font-weight:400}
 .prep input{width:260px}
 @media (max-width:640px){.grid,.main{grid-template-columns:1fr}.grid>div:first-child,.left{border-right:0}.ev{grid-template-columns:1fr 1fr}}
 @media print{.bar,.nop{display:none!important}body,.sheet{background:#fff;color:#000}.sheet{border:0;max-width:none}:root{--paper:#fff;--ink:#000;--red:#c0201c;--line:#222}input,textarea{color:var(--red)}.menu{border:0}}
+.pdoc{font:12px/1.35 Georgia,"Times New Roman",serif;color:#000;background:#fff}.pdoc h1{text-align:center;font:700 26px system-ui,sans-serif;margin:0 0 10px}.pdoc table{width:100%;border-collapse:collapse;margin-bottom:8px}.pdoc td,.pdoc th{border:1px solid #222;padding:4px 6px;text-align:left;vertical-align:top;font-size:12px}.pdoc th{width:42%;background:#f1f1f1}.pdoc table.ad th{width:auto}.pdoc .two{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}.pdoc .two>div{flex:1;min-width:0}.pdoc .evl{border:1px solid #222;padding:5px 8px;margin:4px 0 8px}.pdoc h4{margin:8px 0 2px;font-size:11px}.pdoc .mh{color:#c0201c;font-weight:700;text-align:center;margin-top:8px}.pdoc .mt{font-weight:700;text-align:center}.pdoc .bl{border:1px solid #222;padding:6px;margin-top:10px;font-weight:700}.pdoc .pr{margin-top:12px;font-weight:700;font-size:11px}.pdoc tr{page-break-inside:avoid}#doc{display:none}.ro #doc{display:block;max-width:900px;margin:0 auto 24px;padding:16px;border:1px solid #888}.ro .sheet{display:none}@media print{.bar,.ban,.sheet{display:none!important}#doc{display:block!important;border:0!important;padding:0!important;margin:0!important;max-width:none!important}@page{size:A4;margin:12mm}}
+.panel{max-width:900px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:0 4px}.pills{display:flex;gap:6px;flex-wrap:wrap}.pill{display:flex;align-items:center;gap:6px;background:var(--paper);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 12px system-ui,sans-serif}.pill i{width:9px;height:9px;border-radius:50%;background:var(--mut);display:inline-block}.pill.on{color:var(--ink);border-color:#1a7f37}.pill.on i{background:#1a7f37}.pill.soon{border-style:dashed}.to{display:flex;gap:6px;align-items:center;font:600 12px system-ui,sans-serif;flex-wrap:wrap}.to input{border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:400;width:270px;border-radius:4px}.pop{width:100%;background:var(--paper);border:1px solid var(--line);padding:8px;font:12px system-ui,sans-serif;border-radius:4px}.ro .panel{display:none}
 </style>
 </head>
 <body>
 <div class="bar">
   <button id="save">Hifadhi</button>
-  <button id="print">Chapisha / PDF</button>
+  <button id="print">Chapisha</button>
+  <button id="pdf">Pakua PDF</button>
   <button id="send">Tuma kwa Administration</button>
   <button class="alt" id="clear">Fomu mpya</button>
 </div>
 <div id="ack" class="ban nop" hidden></div>
+<div class="panel nop" id="panel">
+  <div class="pills">
+    <button class="pill" id="pRev" type="button"><i></i><span>Review</span></button>
+    <button class="pill soon" id="pRec" type="button"><i></i><span>Received</span></button>
+    <button class="pill" id="pSeen" type="button"><i></i><span>Seen</span></button>
+  </div>
+  <div class="to"><label for="toem">TUMA KWA (EMAIL)</label><input id="toem" data-k="toemail" type="email" value="admin@tiffanydiamondhotels.com"><a id="mailbtn" class="fbtn" hidden>Fungua barua</a></div>
+  <div id="pop" class="pop" hidden></div>
+</div>
 <div class="sheet">
 <h1>FUNCTION SHEET</h1>
 <div class="grid">
@@ -118,10 +130,12 @@ SEAT COVER</textarea>
   </div>
  </div>
 </div>
-<div class="adm"><div class="ah">ADMINISTRATION</div><div class="ar hd"><span>JINA</span><span>CHEO</span><span>EMAIL</span><span>SAINI</span><span>HALI</span></div><div id="sign"></div></div>
+<div class="adm"><div class="ah">ADMINISTRATION</div><div class="ar hd"><span>JINA</span><span>CHEO</span><span>SAINI</span></div><div id="sign"></div></div>
 <div class="prep">PREPARED BY: <input data-k="prep"> (RESERVATION OFFICE)</div>
 </div>
+<div id="doc" class="pdoc"></div>
 <script src="https://cdn.jsdelivr.net/npm/appwrite@16.0.2/dist/iife/sdk.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="config.js"></script>
 <script>
 var $=function(i){return document.getElementById(i)};
@@ -129,7 +143,7 @@ var fields=[].slice.call(document.querySelectorAll('[data-k]'));
 var menu={type:'',data:''};
 var fmt=function(n){return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
 var depts=[['FBM','FRANCIS'],['FOM','CONSOLATA'],['FC','UDAYA'],['KITCHEN','PEZIL'],['EHK','CHRISTINA'],['SECURITY','MSANGI'],['CASHIER','FINA'],['SYSTEM ADMN','JOSEPH'],['',''],['','']];
-$('sign').innerHTML=depts.map(function(d,i){return '<div class="ar"><input data-k="an'+i+'" value="'+d[1]+'" aria-label="Jina"><input data-k="at'+i+'" value="'+d[0]+'" aria-label="Cheo"><input data-k="am'+i+'" type="email" aria-label="Email" placeholder="email"><input class="sg" data-k="as'+i+'" aria-label="Saini"><div class="st" id="st'+i+'"></div></div>'}).join('');
+$('sign').innerHTML=depts.map(function(d,i){return '<div class="ar"><input data-k="an'+i+'" value="'+d[1]+'" aria-label="Jina"><input data-k="at'+i+'" value="'+d[0]+'" aria-label="Cheo"><input class="sg" data-k="as'+i+'" aria-label="Saini"></div>'}).join('');
 fields=[].slice.call(document.querySelectorAll('[data-k]'));
 function fd(v){if(!v)return '';var d=new Date(v+'T00:00:00');var s=['TH','ST','ND','RD'];var n=d.getDate();var suf=(n>3&&n<21)||n%10>3?'TH':s[n%10];return n+suf+' '+d.toLocaleString('en-US',{month:'long'}).toUpperCase()+' '+d.getFullYear()}
 function calc(){
@@ -175,31 +189,45 @@ function load(){
 load();calc();
 document.addEventListener('input',calc);
 $('save').onclick=function(){var b=this;b.textContent=save()?'Imehifadhiwa':'Haikuhifadhika';setTimeout(function(){b.textContent='Hifadhi'},1500)};
-$('print').onclick=function(){window.print()};
 $('clear').onclick=function(){try{localStorage.removeItem('fs1');localStorage.removeItem('fs1id')}catch(e){}location.reload()};
 var CFG=window.APP_CONFIG||{},SDK=window.Appwrite,client=null,databases=null,account=null,me=null;
 var sheetId='',recip=null,lastMap={},subbed=false;
 try{sheetId=localStorage.getItem('fs1id')||''}catch(e){}
 var LINK=location.origin+location.pathname;
 function fv(k){var f=document.querySelector('[data-k='+k+']');return f?f.value.trim():''}
-function when(a){return new Date(a.$updatedAt).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'})}
-function mail(i,em){
+function when(a){return new Date(a.$createdAt||a.$updatedAt).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'})}
+var storage=null,pdfId='';
+try{pdfId=localStorage.getItem('fs1pdf')||''}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nl(s){return esc(s).replace(/\n/g,'<br>')}
+function pdfUrl(id){return CFG.endpoint+'/storage/buckets/'+CFG.bucketId+'/files/'+id+'/view?project='+CFG.projectId}
+function fname(){return 'FunctionSheet-'+(fv('org')||'form').replace(/[^\w-]+/g,'_')+'-'+(fv('fdate')||'')+'.pdf'}
+function mail(){
   var sub='Function Sheet: '+fv('org')+' - '+fd(fv('fdate'));
-  var body='Habari '+fv('an'+i)+',\n\nTafadhali fungua function sheet hapa, kisha bonyeza "Nimeiona" au "Nimekubali":\n'+LINK+'#s-'+sheetId+'-'+i+'\n\nAsante.';
-  return 'mailto:'+encodeURIComponent(em)+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+  var body='Habari,\n\nFunction sheet ya '+fv('org')+' ('+fd(fv('fdate'))+').\n\n'+(pdfId&&CFG.bucketId?'PDF:\n'+pdfUrl(pdfId)+'\n\n':'PDF imeambatishwa.\n\n')+'Tafadhali fungua kiungo hiki ili uione kwenye portal na uthibitishe kwa "Nimeiona" au "Nimekubali":\n'+LINK+'#s-'+sheetId+'-0\n\nAsante.';
+  return 'mailto:'+encodeURIComponent(fv('toemail'))+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
 }
-function setSt(i,a){
-  var c=$('st'+i);if(!c)return;c.textContent='';
-  var s=document.createElement('span');
-  if(a){s.className='ok';s.textContent=(a.status==='ok'?'Amekubali ':'Ameiona ')+when(a)+(a.note?' - '+a.note:'')}
-  else{s.className='wt';s.textContent=sheetId?'Hajajibu':'Haijatumwa'}
-  c.appendChild(s);
-  if(sheetId&&!recip&&!a){var em=fv('am'+i);if(em){var l=document.createElement('a');l.className='nop';l.textContent='Tuma barua';l.href=mail(i,em);c.appendChild(l)}}
+function setMailBtn(){var a=$('mailbtn');if(!a)return;if(sheetId&&!recip){a.href=mail();a.hidden=false}}
+function setPill(id,on,label){var el=$(id);el.classList.toggle('on',on);el.querySelector('span').textContent=label}
+function docsOf(){return Object.keys(lastMap).map(function(k){return lastMap[k]}).filter(function(d){return d.sid===sheetId})}
+function renderPills(){
+  var ds=docsOf(),op=ds.filter(function(d){return d.status==='open'})[0],sn=ds.filter(function(d){return d.status!=='open'});
+  setPill('pRev',!!op,'Review');
+  setPill('pSeen',sn.length>0,'Seen'+(sn.length?' ('+sn.length+')':''));
 }
-function paint(m){lastMap=m||{};for(var i=0;i<depts.length;i++)setSt(i,lastMap[sheetId+'_'+i])}
+function paint(m){lastMap=m||{};renderPills();setMailBtn()}
+function showPop(t){var p=$('pop');if(p.dataset.t===t&&!p.hidden){p.hidden=true;return}p.dataset.t=t;p.hidden=false;p.textContent='';
+  var ds=docsOf();
+  if(t==='rev'){var op=ds.filter(function(d){return d.status==='open'})[0];p.textContent=op?'Imefunguliwa kwa mara ya kwanza: '+when(op):'Bado hakuna aliyefungua kiungo.'}
+  else if(t==='seen'){var sn=ds.filter(function(d){return d.status!=='open'});
+    if(!sn.length)p.textContent='Bado hakuna aliyethibitisha.';
+    sn.forEach(function(d){var r=document.createElement('div');r.textContent=(d.status==='ok'?'Amekubali':'Ameiona')+' - '+when(d)+(d.note?' - '+d.note:'');p.appendChild(r)})}
+  else p.textContent='Received: itaonekana baada ya barua kutumwa kupitia huduma ya email iliyounganishwa na Appwrite (Awamu B). Kwa sasa haipatikani.';
+}
+$('pRev').onclick=function(){showPop('rev')};$('pSeen').onclick=function(){showPop('seen')};$('pRec').onclick=function(){showPop('rec')};
 async function listen(){
   if(!sheetId||subbed)return;subbed=true;
-  try{var r=await databases.listDocuments(CFG.databaseId,'acks',[SDK.Query.limit(100)]);var m={};r.documents.forEach(function(d){m[d.$id]=d});paint(m)}catch(e){}
+  try{var r=await databases.listDocuments(CFG.databaseId,'acks',[SDK.Query.orderDesc('$createdAt'),SDK.Query.limit(100)]);var m={};r.documents.forEach(function(d){m[d.$id]=d});paint(m)}catch(e){}
   try{client.subscribe('databases.'+CFG.databaseId+'.collections.acks.documents',function(ev){var d=ev.payload;if(!d||!d.$id)return;lastMap[d.$id]=d;paint(lastMap)})}catch(e){}
 }
 function loginUi(msg){
@@ -215,20 +243,74 @@ function loginUi(msg){
   };
   row.appendChild(em);row.appendChild(pw);row.appendChild(bt);ban.appendChild(row);
 }
+function buildDoc(){
+  var pax=+fv('pax')||0,pr=+fv('price')||0,tot=pax*pr,vn=+fv('venueamt')||0,dk=+fv('drk')||0,adv=+fv('adv')||0,gt=tot+vn+dk;
+  function tbl(p){p=p.filter(function(x){return x[1]!==''&&x[1]!=null});return p.length?'<table>'+p.map(function(x){return '<tr><th>'+x[0]+'</th><td>'+nl(x[1])+'</td></tr>'}).join('')+'</table>':''}
+  var fx=fv('fax');
+  var L=tbl([['ORGANISATION',fv('org')],['BOOKING CONTACT',fv('contact')],['NO OF PAX',pax||''],['NO. OF DAY',fv('days')],['CONTACT NO',fv('cno')],['FAX NO',fx==='-'?'':fx],['BOOKING DATE',fd(fv('bdate'))],['E-MAIL',fv('email1')]]);
+  var R=tbl([['TYPE OF FUNCTION',fv('type')],['BOOKED BY',fv('by')],['TIME START',fv('ts')],['TIME END',fv('te')],['REPRESENTED BY',fv('rep')],['PRICE PER PERSON',pr?fmt(pr)+' TZS':''],['E-MAIL',fv('email2')],['FUNCTION DATE',fd(fv('fdate'))]]);
+  var ev=[];
+  if(fv('ts')&&fv('te'))ev.push('<b>TIME:</b> '+fv('ts').replace(':','')+'HRS - '+fv('te').replace(':','')+'HRS');
+  [['EVENT','type'],['VENUE','venue'],['SET UP STYLE','style']].forEach(function(x){if(fv(x[1]))ev.push('<b>'+x[0]+':</b> '+esc(fv(x[1])))});
+  var D=[['FOOD & BEVERAGE DEPT: PLEASE ARRANGE:','fb'],['KITCHEN: PLEASE ARRANGE:','kit'],['BANQUET OPERATIONS: PLEASE ARRANGE:','bq'],['IT DEPARTMENT: PLEASE ARRANGE:','it'],['SECURITY: PLEASE ARRANGE:','sec'],['FRONT OFFICE: PLEASE ARRANGE:','fo'],['MAINTENANCE:','mt'],['HOUSEKEEPING:','hk']]
+    .filter(function(x){return fv(x[1])}).map(function(x){return '<h4>'+x[0]+'</h4><div>'+nl(fv(x[1]))+'</div>'}).join('');
+  var M='';
+  if(fv('menutxt')){M='<div class="mh" style="font-size:14px">MENU</div>'+fv('menutxt').split('\n').map(function(l){l=l.trim();if(!l)return '';var h=/[A-Z]/.test(l)&&l===l.toUpperCase();return '<div class="'+(h?'mh':'mt')+'">'+esc(l)+'</div>'}).join('')}
+  var B=[];
+  if(pax&&pr)B.push('FOOD: '+pax+' PAX @ '+fmt(pr)+' TZS = '+fmt(tot)+' TZS');
+  if(vn)B.push('VENUE: '+fmt(vn)+' TZS');
+  if(dk)B.push('DRINKS: '+fmt(dk)+' TZS');
+  if(gt)B.push('TOTAL: '+fmt(gt)+' TZS');
+  if(fv('chq'))B.push('CHEQUE: '+esc(fv('chq')));
+  if(fv('cash'))B.push('CASH: '+fmt(+fv('cash'))+' TZS');
+  var ap=[];if(fv('advd'))ap.push('DATE: '+fd(fv('advd')));if(fv('rec'))ap.push('REC. NO.: '+esc(fv('rec')));if(fv('usd'))ap.push('USD: '+esc(fv('usd')));if(adv)ap.push('TSHS: '+fmt(adv));
+  if(ap.length)B.push('ADV PAID - '+ap.join(' | '));
+  if(gt||adv)B.push('TOTAL BALANCE: '+fmt(gt-adv)+' TZS');
+  var rows='';
+  for(var i=0;i<depts.length;i++){var nm=fv('an'+i),ct=fv('at'+i);if(nm||ct)rows+='<tr><td>'+esc(nm)+'</td><td>'+esc(ct)+'</td><td style="height:34px"></td></tr>'}
+  var A=rows?'<div class="mh" style="color:#000;text-align:left;margin-top:12px">ADMINISTRATION</div><table class="ad"><tr><th>JINA</th><th>CHEO</th><th>SAINI</th></tr>'+rows+'</table>':'';
+  var left=D,right=M+(B.length?'<div class="bl">'+B.map(function(x){return '<div>'+x+'</div>'}).join('')+'</div>':'');
+  return '<h1>FUNCTION SHEET</h1>'+((L||R)?'<div class="two"><div>'+L+'</div><div>'+R+'</div></div>':'')
+    +(ev.length?'<div class="evl">'+ev.join(' &nbsp;&nbsp; ')+'</div>':'')
+    +((left||right)?'<div class="two"><div>'+left+'</div><div>'+right+'</div></div>':'')
+    +A+(fv('prep')?'<div class="pr">PREPARED BY: '+esc(fv('prep'))+' (RESERVATION OFFICE)</div>':'');
+}
+function makePdf(){
+  var el=document.createElement('div');el.className='pdoc';el.style.width='720px';el.innerHTML=buildDoc();
+  return html2pdf().set({margin:10,image:{type:'jpeg',quality:0.95},html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}}).from(el).outputPdf('blob');
+}
+function dl(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname();document.body.appendChild(a);a.click();a.remove()}
+function printDoc(){$('doc').innerHTML=buildDoc();setTimeout(function(){window.print()},50)}
+window.addEventListener('beforeprint',function(){$('doc').innerHTML=buildDoc()});
+$('print').onclick=printDoc;
+$('pdf').onclick=async function(){var b=this,t=b.textContent;b.textContent='Inatengeneza...';try{dl(await makePdf())}catch(e){alert('PDF imeshindikana: '+(e.message||e))}b.textContent=t};
 $('send').onclick=async function(){
   var b=this;
   if(!databases){alert('Weka mipangilio ya Appwrite kwenye config.js kwanza.');return}
   if(!me){loginUi();return}
   if(!sheetId){sheetId=Date.now().toString(36);try{localStorage.setItem('fs1id',sheetId)}catch(e){}}
-  var o=snap();delete o.menu;
+  b.disabled=true;b.textContent='Inatuma...';
+  var P=SDK.Permission,R=SDK.Role,blob=null;
+  try{blob=await makePdf()}catch(e){alert('PDF haikutengenezwa: '+(e.message||e))}
+  if(blob&&CFG.bucketId&&storage){
+    try{
+      if(pdfId){try{await storage.deleteFile(CFG.bucketId,pdfId)}catch(e){}}
+      var fl=new File([blob],fname(),{type:'application/pdf'});
+      var r=await storage.createFile(CFG.bucketId,SDK.ID.unique(),fl,[P.read(R.any()),P.update(R.user(me.$id)),P.delete(R.user(me.$id))]);
+      pdfId=r.$id;try{localStorage.setItem('fs1pdf',pdfId)}catch(e){}
+    }catch(e){alert('PDF haikupakiwa Appwrite: '+(e.message||e))}
+  }
+  var o=snap();delete o.menu;o.pdfid=pdfId;
   var data={data:JSON.stringify(o)};
-  var P=SDK.Permission,R=SDK.Role;
   var perms=[P.read(R.any()),P.update(R.user(me.$id)),P.delete(R.user(me.$id))];
   try{
     try{await databases.updateDocument(CFG.databaseId,'sheets',sheetId,data)}
     catch(e){await databases.createDocument(CFG.databaseId,'sheets',sheetId,data,perms)}
-    save();listen();paint(lastMap);b.textContent='Sasisha fomu iliyotumwa';
+    save();listen();paint(lastMap);setMailBtn();
+    if(blob)dl(blob);
+    if(!(pdfId&&CFG.bucketId))alert('PDF imepakuliwa. Iambatishe kwenye barua kabla ya kutuma.');
   }catch(e){alert('Haikuhifadhiwa: '+(e.message||e))}
+  b.disabled=false;b.textContent='Sasisha fomu iliyotumwa';
 };
 async function recvMode(id,n){
   recip={id:id,n:n};document.body.classList.add('ro');
@@ -238,25 +320,23 @@ async function recvMode(id,n){
     var d=await databases.getDocument(CFG.databaseId,'sheets',id);
     var o=JSON.parse(d.data);
     fields.forEach(function(f){if(o[f.dataset.k]!==undefined)f.value=o[f.dataset.k];f.readOnly=true});
-    calc();
-    var cur=null;
-    try{cur=await databases.getDocument(CFG.databaseId,'acks',id+'_'+n)}catch(e){}
+    calc();$('doc').innerHTML=buildDoc();pdfId=o.pdfid||'';
+    try{await databases.createDocument(CFG.databaseId,'acks',id+'_open',{sid:id,n:0,status:'open'})}catch(e){}
     ban.textContent='';
-    var t=document.createElement('div');t.textContent='Umetumiwa fomu hii: '+(o['an'+n]||'')+' ('+(o['at'+n]||'')+')';ban.appendChild(t);
+    var t=document.createElement('div');t.textContent='Function Sheet: '+(o.org||'');ban.appendChild(t);
     var st=document.createElement('div');st.className='ok';ban.appendChild(st);
-    var showSt=function(a){st.textContent=a?(a.status==='ok'?'Umekubali ':'Umeiona ')+when(a):''};showSt(cur);
     var row=document.createElement('div');row.className='b';
+    var dp=document.createElement('input');dp.placeholder='Idara yako (si lazima)';row.appendChild(dp);
     var cm=document.createElement('input');cm.placeholder='Maoni (si lazima)';row.appendChild(cm);
     [['Nimeiona','seen'],['Nimekubali','ok']].forEach(function(x){
       var bt=document.createElement('button');bt.textContent=x[0];
       bt.onclick=async function(){
-        var a={sid:id,n:n,status:x[1],note:cm.value.trim().slice(0,500)},doc;
-        try{
-          try{doc=await databases.createDocument(CFG.databaseId,'acks',id+'_'+n,a)}
-          catch(e){doc=await databases.updateDocument(CFG.databaseId,'acks',id+'_'+n,a)}
-          showSt(doc);
-        }catch(e){alert('Haikutumwa: '+(e.message||e))}
+        var nt=(dp.value.trim()?dp.value.trim()+': ':'')+cm.value.trim();
+        try{var doc=await databases.createDocument(CFG.databaseId,'acks',SDK.ID.unique(),{sid:id,n:0,status:x[1],note:nt.slice(0,500)});
+          st.textContent=(x[1]==='ok'?'Umekubali ':'Umeiona ')+when(doc)}
+        catch(e){alert('Haikutumwa: '+(e.message||e))}
       };row.appendChild(bt)});
+    var pb=document.createElement('button');pb.className='alt';pb.textContent='Pakua / Chapisha PDF';pb.onclick=function(){if(pdfId&&CFG.bucketId)window.open(pdfUrl(pdfId),'_blank');else printDoc()};row.appendChild(pb);
     ban.appendChild(row);
   }catch(e){ban.textContent='Fomu haipatikani au imeshindikana kupakia.'}
 }
@@ -264,7 +344,7 @@ async function recvMode(id,n){
   paint({});
   if(!SDK||!CFG.projectId||CFG.projectId==='YOUR_PROJECT_ID')return;
   client=new SDK.Client().setEndpoint(CFG.endpoint).setProject(CFG.projectId);
-  databases=new SDK.Databases(client);account=new SDK.Account(client);
+  databases=new SDK.Databases(client);account=new SDK.Account(client);storage=new SDK.Storage(client);
   var h=/^#s-([a-z0-9]+)-(\d+)$/.exec(location.hash);
   if(h)return recvMode(h[1],+h[2]);
   try{me=await account.get();listen()}catch(e){}
