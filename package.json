@@ -1,9 +1,8 @@
 {
-  "name": "send-mail",
+  "name": "function-sheet",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
-  "dependencies": {
-    "nodemailer": "^6.9.16"
+  "scripts": {
+    "build": "echo no build needed"
   }
 }
