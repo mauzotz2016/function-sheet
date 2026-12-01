@@ -1,5 +1,3 @@
-import nodemailer from 'nodemailer';
-
 // Environment variables (Appwrite -> Functions -> send-mail -> Settings):
 //   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS  (required)
 //   SMTP_FROM   (optional, default = SMTP_USER)
@@ -27,6 +25,13 @@ export default async ({ req, res, log, error }) => {
     .split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
   if (allowed.length && !allowed.includes(to.toLowerCase())) {
     return res.json({ ok: false, error: 'Recipient not allowed' }, 403);
+  }
+
+  let nodemailer;
+  try {
+    nodemailer = (await import('nodemailer')).default;
+  } catch (e) {
+    return res.json({ ok: false, error: 'nodemailer import failed: ' + (e.message || e) }, 500);
   }
 
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
